@@ -142,3 +142,26 @@ calibration targets for on-hardware testing:
   motion" or as noise — motor inertia is right at the edge of the sweep
   rates games author.
 - High-frequency perceptual weighting and brake strength.
+
+## Directional reallocation strength tradeoff
+
+Measured on the archery corpus section (the strongest frequency-vs-direction
+conflict: right-lateralized low-frequency content), output energy fraction
+landing on the side-matched motor vs the frequency-correct motor:
+
+| strength | side-matched energy | frequency-pure energy |
+|---|---|---|
+| 0.0 | 0.38 | 0.83 |
+| 0.5 | 0.52 | 0.63 |
+| 0.7 | 0.52 | 0.54 |
+| 1.0 | 0.59 | 0.46 |
+
+Climbing-style content (right-lateralized *and* high-frequency) has no
+conflict — both motors are the same target — and renders ~0.96 on both
+metrics at any strength. The tradeoff only exists where lateralization and
+spectrum disagree. Side-matched energy at full strength does not reach 1.0
+because the reallocation target follows the live channel balance rather
+than snapping to a hard side; partial panning tilts partially by design.
+
+Which point on this curve feels right is a hardware perception question
+the offline evidence cannot answer.
