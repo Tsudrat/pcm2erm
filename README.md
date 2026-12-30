@@ -76,8 +76,22 @@ symmetrically truncated inputs (sinc64), pass `false`.
 bytes, mostly for testing and offline analysis:
 
 ```
-pcm2erm_cli input.bin output.bin [--sinc64]
+pcm2erm_cli input.bin output.bin [--sinc64] [--directional-strength=X]
 ```
+
+## Building and testing
+
+```
+cmake -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+The test suite (`tests/validate.py`, requires Python + numpy) checks the
+committed synthetic vectors both for byte-exact regression and for the
+behavioral invariants each vector documents — frequency routing direction,
+band migration, directional reallocation, centered-content invariance,
+silence tails. See `tests/README.md`.
 
 ## Repository layout
 
