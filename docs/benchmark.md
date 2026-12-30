@@ -124,11 +124,12 @@ The algorithm exists in two implementations that must agree exactly:
 - the C# implementation in the DS4Windows experimental pipeline
 - this C++ reference implementation
 
-Validation: three corpus sections covering the important paths (the
-lateralized sweep, archery charge/release, menu-wheel ticks) are fed
-through both. Output is **byte-identical** on every frame (234/187/328
-frames respectively). The same vectors validate the Python research
-mirror used for experiments.
+Validation: six corpus sections covering the important paths
+(lateralized sweep, archery charge/release, menu-wheel ticks, climbing
+pulses, swimming texture, grass noise — 234/187/328/300/400/400 frames)
+are fed through both. Output is **byte-identical** on every frame. The
+same vectors validate the Python research mirror used for experiments,
+so all three implementations agree exactly.
 
 ## Remaining open questions
 
