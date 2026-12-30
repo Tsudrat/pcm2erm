@@ -12,7 +12,7 @@ methodology can be repeated with your own captures.
 Two capture sets, recorded by looping the virtual DualSense's USB audio
 render endpoint back into a DAW (channels 3/4 carry the haptics):
 
-**ZZZ (Zenless Zone Zero), ~150 s continuous gameplay**
+**A fast-paced character-action game (ACT), ~150 s continuous gameplay**
 - combat early/dense/late: impacts, dense combat textures, skill effects
 - a messaging-UI section: nine near-identical complex pulse events
   (~600 ms, migrating low→high frequency) plus one exactly 2× amplitude —
@@ -21,7 +21,7 @@ render endpoint back into a DAW (channels 3/4 carry the haptics):
   alternate cleanly every ~80 ms, asymmetry ±0.6, high-frequency texture
 - combat_late 92.0–92.5 s: the same alternation in low-frequency content
 
-**Genshin Impact, 13 short labeled captures**
+**An open-world action RPG, 13 short labeled captures**
 - sustained high-frequency textures: swimming strokes, wind-glider flight
   (~183 Hz centroid)
 - menu wheel spinning: high-frequency UI ticks (~460 Hz), slow then fast —
@@ -33,8 +33,8 @@ render endpoint back into a DAW (channels 3/4 carry the haptics):
   shots each carry a ~200–300 ms right-lateralized (asym ≈ 0.3) sustained
   component, and the skill release is strongly right-lateralized
   (asym 0.46–0.95) low-frequency content
-- two UI sets (one per game): useful cross-game contrast — Genshin UI
-  feedback centers ~260–320 Hz, ZZZ ~130 Hz
+- two UI sets (one per game): useful cross-game contrast — the open-world
+  game's UI feedback centers ~260–320 Hz, the ACT game's ~130 Hz
 
 Notable absences in both sets: almost no strongly **left**-lateralized
 content, and very few discrete lateralized impacts. Real games author

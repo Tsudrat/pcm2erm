@@ -122,7 +122,7 @@ The corpus makes the conflict concrete:
   sparingly, usually for deliberate moments (skill sweeps, directional
   impacts).
 - When lateralized content does come, it is mostly **continuous
-  directional texture**, not discrete onsets. In the ZZZ recordings the
+  directional texture**, not discrete onsets. In the ACT-game recordings the
   clearest example is a skill sweep: input channels alternate smoothly
   every ~80 ms for a second. Archery releases are 200–400 ms of sustained
   right-lateralized energy.
