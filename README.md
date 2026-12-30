@@ -32,6 +32,12 @@ survives:
   feedforward boost while spinning up, brake reduction while coasting
   down, startup kicks from rest.
 
+![recorded stereo sweep: flat frequency-pure buzz vs directional reallocation](docs/figures/evidence_sweep.png)
+
+*A recorded stereo skill sweep (top). Frequency-pure conversion renders it
+as flat one-motor buzz (middle); directional reallocation tracks the
+authored panning across the grips (bottom).*
+
 The algorithm was developed and validated against recorded in-game
 DualSense haptic streams (combat impacts, sustained textures, UI pulses,
 stereo skill sweeps) as part of the DS4Windows DualSense haptics pipeline;

@@ -27,7 +27,7 @@ The target hardware — two ERM motors — is almost insultingly different:
 - They are **slow**: the heavy rotor has a spin-up/coast time constant of
   roughly 40 ms, the light one 20 ms. Nothing under ~20 ms exists
   physically no matter what the command says.
-- They are **frequency-deaf**: an ERM motor at intensity \(x\) spins at
+- They are **frequency-deaf**: an ERM motor at intensity *x* spins at
   some rate and shakes at that rotation frequency; you do not get to
   choose the vibration frequency independently of intensity. There is no
   sense in which 80 Hz content can be "played" as 80 Hz.
