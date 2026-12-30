@@ -38,6 +38,8 @@ happening** and **how strong it should feel**, then express that on the
 available actuators. The question the design answers, per 10.7 ms frame:
 how hard should each motor spin right now?
 
+![pipeline overview](figures/pipeline.svg)
+
 ## Frequency routing
 
 The only reliable perceptual axis the two motors share is **texture
@@ -57,6 +59,8 @@ The allocation ratio uses the **slow** band envelopes — what kind of event
 this is — while the output magnitude follows the **fast** total envelope —
 how much is happening now. Splitting these two questions is what keeps
 sustained textures stable while attacks stay punchy.
+
+![frequency routing on centered tones](figures/concept_frequency_routing.png)
 
 ## Frequency ownership
 
@@ -85,6 +89,8 @@ Ownership makes band allocation an **event-level** decision:
 The measured effect: spurious ownership flips drop from 0.86/s to 0.04/s
 on the combat corpus, while deliberate band migration costs only ~4 ms of
 extra latency versus the unclamped baseline.
+
+![ownership migration](figures/concept_ownership_migration.png)
 
 ## Attack re-articulation
 
@@ -175,6 +181,8 @@ two mismatched motors that preserves both — and the strength parameter is
 how it gets tuned. What the corpus evidence says is that the alternative
 is not "perfect frequency purity" but "no directional expression at all".
 
+![directional reallocation on a stereo sweep](figures/concept_directional_reallocation.png)
+
 ## Motor compensation
 
 The final layer models each rotor as a first-order system (τ ≈ 40 ms
@@ -217,6 +225,8 @@ zeroed −1 in all frames, measurably altering strong content). The repair
 cuts the ghost-tail force ratio from ~1.4% to ~0.7% of peak force and
 stops release tails measurably sooner, while strong content is
 bit-exact with the unrepaired path.
+
+![weak tail behavior](figures/concept_quantization_tail.png)
 
 ## What is deliberately not done
 

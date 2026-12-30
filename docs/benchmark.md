@@ -83,6 +83,20 @@ section the output oscillates in antiphase with the authored L/R
 alternation; without reallocation the same section is a flat one-motor
 buzz with no directional content.
 
+
+![recorded sweep evidence](figures/evidence_sweep.png)
+
+A recorded stereo skill sweep: frequency-pure output (middle) renders the
+entire lateralized section as flat light-motor buzz; reallocation (bottom)
+tracks the authored panning in antiphase.
+
+![recorded archery evidence](figures/evidence_archery.png)
+
+The sharpest conflict case in the corpus: right-lateralized low-frequency
+content. Frequency-pure output puts all of it on the left-grip heavy motor;
+reallocation moves the energy to the correct side at the cost of frequency
+character.
+
 ### Quiet-input ownership gating
 
 A loud low-frequency event followed directly by a sustained quiet

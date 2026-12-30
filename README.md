@@ -99,7 +99,8 @@ silence tails. See `tests/README.md`.
 - `src/pcm2erm.cpp` — the whole algorithm
 - `tools/` — CLI converter for tests and experiments
 - `tests/` — test-vector validation
-- `docs/design.md` — why the algorithm is shaped this way
+- `research/` — Python mirror (byte-exact) and the experiment methodology
+- `docs/design.md` — why the algorithm is shaped this way, with figures
 - `docs/benchmark.md` — the recorded-corpus evidence behind the design
 
 ## Status

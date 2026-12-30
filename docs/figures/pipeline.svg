@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="690" viewBox="0 0 760 690" font-family="system-ui, sans-serif" font-size="13">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#666"/>
+    </marker>
+    <style>
+      .stage { fill: #f4f6fb; stroke: #8a94a8; stroke-width: 1.2; rx: 7; }
+      .io    { fill: #eef7ee; stroke: #6a9a6a; stroke-width: 1.2; }
+      .mech  { fill: #fdf3e7; stroke: #c09050; stroke-width: 1.2; }
+      .lbl   { fill: #232a35; font-weight: 600; }
+      .sub   { fill: #55606e; font-size: 11px; }
+      .side  { fill: #55606e; font-size: 11px; font-style: italic; }
+      .flow  { stroke: #666; stroke-width: 1.4; fill: none; marker-end: url(#arr); }
+    </style>
+  </defs>
+
+  <!-- input -->
+  <rect class="stage io" x="230" y="14" width="300" height="44" rx="7"/>
+  <text class="lbl" x="380" y="32" text-anchor="middle">stereo haptic PCM</text>
+  <text class="sub" x="380" y="48" text-anchor="middle">3 kHz · s8 interleaved · 64-byte frames</text>
+
+  <path class="flow" d="M 380 58 L 380 76"/>
+
+  <!-- quantization repair -->
+  <rect class="stage" x="230" y="80" width="300" height="44" rx="7"/>
+  <text class="lbl" x="380" y="98" text-anchor="middle">quantization repair</text>
+  <text class="sub" x="380" y="114" text-anchor="middle">box16 −1 LSB residue cleanup (weak frames only)</text>
+
+  <path class="flow" d="M 380 124 L 380 142"/>
+
+  <!-- band split -->
+  <rect class="stage" x="230" y="146" width="300" height="44" rx="7"/>
+  <text class="lbl" x="380" y="164" text-anchor="middle">band split ×2 channels</text>
+  <text class="sub" x="380" y="180" text-anchor="middle">cascaded biquad low/high-pass, crossover 120 Hz</text>
+
+  <path class="flow" d="M 380 190 L 380 208"/>
+
+  <!-- envelopes -->
+  <rect class="stage" x="230" y="212" width="300" height="44" rx="7"/>
+  <text class="lbl" x="380" y="230" text-anchor="middle">power envelopes</text>
+  <text class="sub" x="380" y="246" text-anchor="middle">slow attack/release + fast/slow onset trackers</text>
+
+  <!-- fan out to three mechanisms -->
+  <path class="flow" d="M 300 256 L 300 272 L 130 272 L 130 288"/>
+  <path class="flow" d="M 380 256 L 380 288"/>
+  <path class="flow" d="M 460 256 L 460 272 L 630 272 L 630 288"/>
+
+  <!-- ownership -->
+  <rect class="stage mech" x="40" y="292" width="180" height="58" rx="7"/>
+  <text class="lbl" x="130" y="311" text-anchor="middle">frequency ownership</text>
+  <text class="sub" x="130" y="327" text-anchor="middle">hysteresis + confirm frames</text>
+  <text class="sub" x="130" y="341" text-anchor="middle">quiet frames don't vote</text>
+
+  <!-- onset -->
+  <rect class="stage mech" x="290" y="292" width="180" height="58" rx="7"/>
+  <text class="lbl" x="380" y="311" text-anchor="middle">attack transients</text>
+  <text class="sub" x="380" y="327" text-anchor="middle">onset → shaped pulse,</text>
+  <text class="sub" x="380" y="341" text-anchor="middle">stereo-mixed at the attack</text>
+
+  <!-- directional -->
+  <rect class="stage mech" x="540" y="292" width="180" height="58" rx="7"/>
+  <text class="lbl" x="630" y="311" text-anchor="middle">direction detector</text>
+  <text class="sub" x="630" y="327" text-anchor="middle">fast stereo balance,</text>
+  <text class="sub" x="630" y="341" text-anchor="middle">confirm + neutral lease</text>
+
+  <!-- into allocation -->
+  <path class="flow" d="M 130 350 L 130 380 L 300 380 L 300 396"/>
+  <path class="flow" d="M 380 350 L 380 396"/>
+  <path class="flow" d="M 630 350 L 630 380 L 460 380 L 460 396"/>
+
+  <!-- allocation -->
+  <rect class="stage" x="230" y="400" width="300" height="58" rx="7"/>
+  <text class="lbl" x="380" y="420" text-anchor="middle">energy allocation</text>
+  <text class="sub" x="380" y="436" text-anchor="middle">frequency-pure base + attack pulses,</text>
+  <text class="sub" x="380" y="450" text-anchor="middle">then energy-conserving directional reallocation</text>
+
+  <path class="flow" d="M 300 458 L 300 496"/>
+  <path class="flow" d="M 460 458 L 460 496"/>
+
+  <!-- motors -->
+  <rect class="stage" x="150" y="500" width="220" height="70" rx="7"/>
+  <text class="lbl" x="260" y="520" text-anchor="middle">heavy motor mapping</text>
+  <text class="sub" x="260" y="536" text-anchor="middle">gain · gamma · floor · startup kick</text>
+  <text class="sub" x="260" y="551" text-anchor="middle">rotor model: feedforward + brake (τ 40 ms)</text>
+
+  <rect class="stage" x="390" y="500" width="220" height="70" rx="7"/>
+  <text class="lbl" x="500" y="520" text-anchor="middle">light motor mapping</text>
+  <text class="sub" x="500" y="536" text-anchor="middle">gain · gamma · floor · startup kick</text>
+  <text class="sub" x="500" y="551" text-anchor="middle">rotor model: feedforward + brake (τ 20 ms)</text>
+
+  <path class="flow" d="M 260 570 L 260 606"/>
+  <path class="flow" d="M 500 570 L 500 606"/>
+
+  <!-- outputs -->
+  <rect class="stage io" x="150" y="610" width="220" height="44" rx="7"/>
+  <text class="lbl" x="260" y="628" text-anchor="middle">heavy_slow byte</text>
+  <text class="sub" x="260" y="644" text-anchor="middle">large motor, left grip</text>
+
+  <rect class="stage io" x="390" y="610" width="220" height="44" rx="7"/>
+  <text class="lbl" x="500" y="628" text-anchor="middle">light_fast byte</text>
+  <text class="sub" x="500" y="644" text-anchor="middle">small motor, right grip</text>
+
+  <!-- side notes -->
+  <text class="side" x="556" y="104">inactive for sinc64 input</text>
+  <text class="side" x="30" y="420" transform="rotate(0)">frames advance at 94 Hz</text>
+</svg>
