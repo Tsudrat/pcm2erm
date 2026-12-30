@@ -108,6 +108,7 @@ silence tails. See `tests/README.md`.
 - `research/` — Python mirror (byte-exact) and the experiment methodology
 - `docs/design.md` — why the algorithm is shaped this way, with figures
 - `docs/benchmark.md` — the recorded-corpus evidence behind the design
+- `docs/capturing.md` — how to capture game haptics for your own evaluation
 
 ## Status
 
