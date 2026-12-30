@@ -1,0 +1,5 @@
+/build/
+/outcheck/
+*.exe
+tests/vectors/.tmp*
+__pycache__/
