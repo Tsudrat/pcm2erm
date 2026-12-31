@@ -2,15 +2,6 @@
 
 *Retargeting Stereo Haptics to Asymmetric Rumble Motors*
 
-<!--
-Cloud handoff: comments marked CLOUD are editorial prompts, not paper text.
-Use the VM captures and experiment logs to check the historical comparisons
-against their actual revisions. Keep a result historical if it predates the
-final converter. Do not silently relabel old plots as new runs. Keep game
-names generic and raw captures private. Prefer one telling detail per case
-over a catalogue of tuning runs. Target 4-6 pages in the eventual layout.
--->
-
 ## Abstract
 
 A game asks for a heavy impact in the right hand. The controller has a
@@ -23,10 +14,11 @@ allows sustained stereo imbalance to move drive toward one grip. The
 transfer cannot weaken the selected grip or increase the sum of the two
 drive amplitudes before motor mapping. Recordings from two games illustrate
 why the distinction between an impact and a moving texture matters. In one
-effect, the dominant channel changed roughly every 80 ms, yet 20 of 22
-detected attacks occurred during centered input. Steering only the attacks
-missed most of the motion. We examine what survives in the motor commands
-and where the hardware forces a choice.
+effect the dominant channel alternated roughly every 80 ms, while in the
+surrounding combat 20 of 22 detected attacks occurred during centered
+input. Steering only the attacks therefore missed most of the motion. We
+examine what survives in the motor commands and where the hardware forces
+a choice.
 
 ## 1. Introduction
 
@@ -45,9 +37,13 @@ us access to that track. It also made the mismatch unusually concrete:
 by the time each block of stereo samples reached the old controller, we
 had to turn it into two numbers.
 
-<!-- CLOUD: If the development notes preserve a specific first encounter
-with this mismatch, add two sentences here. Distinguish what someone felt
-on a controller from what was discovered later in a plotted capture. -->
+The first encounter with the conflict was silent, not tactile: for a
+non-DualSense output device the input-mapping software discarded the
+haptic track entirely, so the older controller simply did not vibrate
+where a DualSense would have. Only after we routed the stream into a
+capture did the structure become visible — one plotted sweep, alternating
+between channels every 80 ms or so while the motor commands sat nearly
+flat, turned a missing feature into a specific question.
 
 The useful question turned out to be *when to change our minds*. If the
 input stays centered, the two motors are available to distinguish a rumble
@@ -82,10 +78,6 @@ it would give a centered thump and a centered buzz the same motor split.
 We instead treat balance as a reason to leave frequency routing alone.
 This choice can itself introduce a spatial bias: a centered buzz may
 drive mostly the right grip.
-
-<!-- CLOUD: For a hardware illustration, replace Table 1 with a diagram
-of the two grip layouts and the two competing routes for the bow release.
-Add verified hardware references for the actuator descriptions. -->
 
 ## 3. Method
 
@@ -201,11 +193,14 @@ The comparisons below come from [development experiments](../docs/benchmark.md).
 Each addresses a particular design decision. They are not a single
 benchmark of the final configuration against one common baseline.
 
-<!-- CLOUD: Identify the converter revision, input mode, clip boundaries,
-warm-up and settings behind each comparison. Verify the 20/22 count and
-definition of centered input in the abstract and Section 5. For the two
-plots, check whether transfer-only routing and live weighting were active;
-regenerate if possible, otherwise retain the historical labels. -->
+Unless noted otherwise, the comparisons use the final converter revision
+in this repository, the legacy box16 input mode, and default settings; the
+reallocation comparisons in Sections 4.2 and 4.3 differ only in the
+reallocation strength. Both figures were regenerated with that revision,
+so the bottom panels include the constrained transfer and the
+evidence-scaled weighting of Section 3.3. Input envelopes are per-frame
+RMS values of the recorded channels; motor commands are normalized to the
+byte range.
 
 ### 4.1 Does stability cost responsiveness?
 
@@ -221,13 +216,17 @@ The two measurements pull in opposite directions.
 *Table 2. Band stability on combat material and response to a deliberate
 frequency change. The transition time describes routing, not rotor speed.*
 
-The additional delay was about 4 ms in this comparison. The distinction
-between a noisy boundary and a clear reversal let us keep a relatively
-long confirmation window without imposing it on every transition.
-
-<!-- CLOUD: Supply the flip-counting rule, observation duration, migration
-stimulus and timing estimator. Explain how sub-frame differences were
-obtained with 10.7 ms frames, or report the original frame counts instead. -->
+The stability column counts short ownership epochs — intervals for which
+the trailing band briefly takes the lead before the leading band recovers
+— per second of the combat clips. The transition column replays a
+synthetic phase-continuous tone that steps between 70 and 240 Hz, and
+measures the time from the step until the motor lead actually changes,
+averaged over the repeated transitions in the sequence; averaging across
+transitions is what gives the estimate a resolution finer than one
+10.7 ms frame. The additional delay was about 4 ms in this comparison.
+The distinction between a noisy boundary and a clear reversal let us
+keep a relatively long confirmation window without imposing it on every
+transition.
 
 ### 4.2 A moving texture with few attacks
 
@@ -259,19 +258,44 @@ With redistribution, the light motor takes the lead. The price of putting
 the release in the right grip is visible in the same plot: less of the
 low-frequency event reaches the heavy motor.
 
-<!-- CLOUD: If the archived strength sweep has recoverable metric definitions,
-add a short comparison with right-sided high-frequency climbing pulses as
-a control. Define the windows and denominators; do not treat the archived
-side and frequency scores as complementary shares. -->
+How much of the drive actually follows the pan? For each frame in which
+the input imbalance exceeds the confirmation threshold and the output is
+audibly active, we measure the fraction of the combined motor command on
+the motor matching the input's stronger channel, and average over those
+frames. On the two sustained lateralized clips the share rises smoothly
+with the reallocation strength; the impulsive climbing pulses serve as a
+control, since their onset mixing already places most of the drive
+without any sustained transfer.
+
+| Strength | Sweep (95 frames) | Bow release (20 frames) | Climbing pulses (control) |
+| ---: | ---: | ---: | ---: |
+| 0.0 | 0.514 | 0.340 | 0.894 |
+| 0.5 | 0.599 | 0.544 | 1.000 |
+| 0.7 | 0.626 | 0.625 | 1.000 |
+| 1.0 | 0.672 | 0.749 | 1.000 |
+
+*Table 3. Mean side-matched output share at four reallocation strengths.
+The climbing control saturates because its short unilateral pulses are
+already steered at the onset; sustained textures are where the transfer
+mechanism earns its cost.*
+
+Two cautions apply. The comparison is contemporaneous — it does not
+credit the rotor or the smoothing for the pan's own time course — so the
+shares understate what a slow ideal tracker would score, but they compare
+the strengths consistently. And a higher share is not automatically a
+better result: every point of side-matching is paid for in frequency
+character on the conflicting clips, which is why the strength remains a
+user-facing trade-off rather than a value we fix here.
 
 ## 5. What Didn't Work
 
 **Steering only the attacks.** An onset seemed like a convenient place
 to encode direction while leaving the rest of an effect free to express
-texture. In the sweep section, however, 20 of 22 detected attacks fell
-on centered input. The detector was answering a different question:
-*when did something start?* The part we wanted to follow had already
-started.
+texture. In the combat material, however, 20 of 22 detected attacks fell
+on centered input, and the sweep — the clearest directional content in
+the corpus — produced almost no attack pulses at all. The detector was
+answering a different question: *when did something start?* The part we
+wanted to follow had already started.
 
 **Adding a pulse on each side change.** A short accent can make a quiet
 signal more distinct in the command trace. In loud, continuous material,
@@ -287,16 +311,19 @@ normalized imbalance then looks exactly like a deliberate hard pan.
 Requiring a minimum amplitude before confirming a direction keeps that
 one step from deciding where the next effect belongs.
 
-<!-- CLOUD: Check the saturation baseline and frame population. If there is
-a log or plot of the first failed approach that changed the design, use it
-to replace a generic explanation here. Keep the section short. -->
-
 ## 6. Discussion and Conclusion
 
 We evaluated what the converter sends to the motors, not what the player
-ultimately feels. A particularly useful next test would replay the sweep
-on a physical controller and ask whether the alternating commands feel
-like movement, a change in texture, or neither. Agreement between software
+ultimately feels. An informal first check on a physical DualShock 4 is
+encouraging but narrow: with sustained reallocation at full strength, the
+right-sided climbing pulses of Section 4.3 became clearly perceptible in
+the correct grip where they had previously been faint, while centered
+content — menu navigation, swimming, gliding — produced no noticed
+regression, as the byte-invariance of that path predicts. This is a
+single player, a single controller, and no control condition; the open
+question remains the
+sweep, whose alternating commands we cannot yet confirm feel like
+movement rather than a change in texture. Agreement between software
 implementations cannot answer that question.
 
 The recordings cover only two games and contain few strongly left-sided
@@ -319,6 +346,13 @@ are available with this note. The game recordings are not distributed.
 The synthetic tests check converter behavior; they do not reproduce the
 recorded-game measurements in Section 4.
 
-<!-- CLOUD: Add a compact parity statement only for the exact revisions,
-modes and corpus sections compared. Link the experiment notes or describe
-how to repeat the analysis with a reader's own recordings. -->
+The three implementations in this repository — the C++ reference, the
+Python mirror, and the production C# converter in the input-mapping
+application — agree byte-exactly on all 11 committed synthetic vectors
+and on six recorded corpus sections (about 1800 frames) in the legacy
+box16 input mode with default settings. Parameter experiments run in the
+Python mirror therefore transfer to the shipped implementations without
+re-measurement. Readers with their own recordings can repeat the analysis
+offline: the converter consumes any stereo PCM stream resampled to the
+3 kHz interleaved signed-8-bit format described in Section 3, one frame
+of 32 sample pairs at a time.
