@@ -88,12 +88,15 @@ class Converter:
         self.fast_attack = 1.0 - math.exp(-FRAME_MS / 4.0)
         self.directional_attack = 1.0 - math.exp(-FRAME_MS / p['directional_smoothing_ms'])
         self.reset()
+        # Construction means a physically stationary motor: arm the startup kick
+        # exactly as if two silent frames had passed. Reset() does not re-arm it.
+        self.off_frames = [2, 2]
 
     def reset(self):
         self.clear_energy_state()
         self.previous_command = [0.0, 0.0]
         self.motor_model_speed = [0.0, 0.0]
-        self.off_frames = [2, 2]  # construction means a stationary motor
+        self.off_frames = [0, 0]  # mid-stream reset: motor state unknown, no kick
         self.startup_frames_remaining = [0, 0]
         self.silent_frames = 0
         self.frequency_owner = 0
