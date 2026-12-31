@@ -3,3 +3,4 @@
 *.exe
 tests/vectors/.tmp*
 __pycache__/
+paper/latex/pcm2erm.pdf
