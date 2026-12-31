@@ -93,7 +93,7 @@ class Converter:
         self.clear_energy_state()
         self.previous_command = [0.0, 0.0]
         self.motor_model_speed = [0.0, 0.0]
-        self.off_frames = [0, 0]
+        self.off_frames = [2, 2]  # construction means a stationary motor
         self.startup_frames_remaining = [0, 0]
         self.silent_frames = 0
         self.frequency_owner = 0

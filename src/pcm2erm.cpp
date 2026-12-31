@@ -60,7 +60,9 @@ void Converter::Reset() {
     for (int motor = 0; motor < 2; motor++) {
         previous_command_[motor] = 0.0;
         motor_model_speed_[motor] = 0.0;
-        off_frames_[motor] = 0;
+        // A reset converter represents a physically stationary motor, exactly
+        // like one silent for two frames — the startup kick applies either way.
+        off_frames_[motor] = 2;
         startup_frames_remaining_[motor] = 0;
     }
     silent_frames_ = 0;

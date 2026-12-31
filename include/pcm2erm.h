@@ -120,7 +120,7 @@ private:
 
     double previous_command_[2] = {0.0, 0.0};
     double motor_model_speed_[2] = {0.0, 0.0};
-    int off_frames_[2] = {0, 0};
+    int off_frames_[2] = {2, 2};  // construction means a stationary motor
     int startup_frames_remaining_[2] = {0, 0};
 
     double accumulated_low_left_ = 0.0, accumulated_low_right_ = 0.0;

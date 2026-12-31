@@ -46,8 +46,9 @@ The only reliable perceptual axis the two motors share is **texture
 character**: heavy motor output feels low/thuddy, light motor output feels
 high/buzzy. So the first split is frequency:
 
-- A crossover at 120 Hz (two cascaded biquads per band per channel)
-  separates the input into low and high bands.
+- A crossover at 120 Hz (two cascaded biquads per band per channel — a
+  fourth-order Linkwitz–Riley pair) separates the input into low and high
+  bands.
 - Band envelopes decide the allocation ratio; the total unfiltered
   envelope decides how much output is needed now.
 
@@ -154,7 +155,10 @@ structurally inert exactly where lateralization actually happens.
 
 The design choices, and why:
 
-- **Energy-conserving, not additive.** The first implementation added
+- **Amplitude-sum-preserving, not additive.** (The pre-mapping motor
+  amplitudes are redistributed, not added to; this is a drive-budget
+  invariant, not a guarantee about mechanical energy after nonlinear
+  motor mapping.) The first implementation added
   directional accent pulses on top of the sustained output. Loud
   continuous content — exactly where directional sweeps live — has no
   headroom: saturation tripled and the accents flattened against the
