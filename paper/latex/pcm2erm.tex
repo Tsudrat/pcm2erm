@@ -265,10 +265,12 @@ does not measure what happens at the player's hand.
 
 We captured the two haptic channels at a virtual controller's 48~kHz
 audio endpoint and simulated the conversion to the 3~kHz input format
-offline. The material includes about 150 seconds of continuous play from
-a character-action game and 13 labeled clips from an open-world action
-RPG. We replayed the same inputs with individual mechanisms changed or
-disabled.
+offline. We recorded two games by miHoYo: about 150 seconds of continuous
+play from the character-action game \emph{Zenless Zone Zero} and 13 labeled
+clips from the open-world action RPG \emph{Genshin Impact}. The effects
+range from combat impacts and stereo sweeps to sustained environmental
+textures and subtle interface cues. We replayed the same inputs with
+individual mechanisms changed or disabled.
 
 The comparisons below come from \repo{/blob/main/docs/benchmark.md}{development experiments}. Each addresses
 a particular design decision. They are not a single benchmark of the
@@ -320,7 +322,7 @@ imposing it on every transition.
 
 \begin{exhibit}{figure}
 \includegraphics[width=\textwidth]{figures/evidence_sweep.pdf}
-\caption{A skill effect in the action game. Top: recorded channel
+\caption{A stereo skill sweep in \emph{Zenless Zone Zero}. Top: recorded channel
 envelopes. Middle and bottom: normalized motor commands with sustained
 redistribution disabled and enabled, respectively.}
 \end{exhibit}
@@ -337,7 +339,7 @@ quickly enough for a player to feel motion is a separate question.
 
 \begin{exhibit}{figure}
 \includegraphics[width=\textwidth]{figures/evidence_archery.pdf}
-\caption{A bow skill in the RPG, with the same panel order as Figure~1.
+\caption{A bow skill release in \emph{Genshin Impact}, with the same panel order as Figure~1.
 The two bursts differ in channel balance. The second, near 15.2 seconds,
 is the clearest test of the trade-off.}
 \end{exhibit}
@@ -384,6 +386,7 @@ strength remains a user-facing trade-off rather than a value we fix
 here.
 
 \clearpage
+\setlength{\parskip}{3pt}
 \section{What Didn't Work}
 
 \textbf{Steering only the attacks.} An onset seemed like a convenient
@@ -459,7 +462,10 @@ to the 3~kHz interleaved signed-8-bit format described in Section~3, one
 frame of 32 sample pairs at a time.
 
 \medskip
-{\footnotesize\sffamily\color{muted}\textbf{Acknowledgments.}
-AI agents contributed extensively to the implementation, experiments, and writing of this report.\par}
+{\sffamily\color{muted}\textbf{\color{accent}Acknowledgments.}
+This work began with a desire to play two games on an old controller.
+Special thanks to the teams behind \emph{Zenless Zone Zero} and
+\emph{Genshin Impact} for making their worlds worth feeling as well as seeing.\par
+\footnotesize AI agents contributed extensively to the implementation, experiments, and writing of this report.\par}
 
 \end{document}

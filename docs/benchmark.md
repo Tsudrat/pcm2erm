@@ -12,16 +12,18 @@ methodology can be repeated with your own captures.
 Two capture sets, recorded by looping the virtual DualSense's USB audio
 render endpoint back into a DAW (channels 3/4 carry the haptics):
 
-**A fast-paced character-action game (ACT), ~150 s continuous gameplay**
+**Zenless Zone Zero** — character-action game, ~150 s of continuous gameplay
+
 - combat early/dense/late: impacts, dense combat textures, skill effects
 - a messaging-UI section: nine near-identical complex pulse events
   (~600 ms, migrating low→high frequency) plus one exactly 2× amplitude —
   a natural consistency benchmark
-- combat_late 90.4–91.3 s: a authored **stereo sweep** — input channels
+- combat_late 90.4–91.3 s: an authored **stereo sweep** — input channels
   alternate cleanly every ~80 ms, asymmetry ±0.6, high-frequency texture
 - combat_late 92.0–92.5 s: the same alternation in low-frequency content
 
-**An open-world action RPG, 13 short labeled captures**
+**Genshin Impact** — open-world action RPG, 13 short labeled captures
+
 - sustained high-frequency textures: swimming strokes, wind-glider flight
   (~183 Hz centroid)
 - menu wheel spinning: high-frequency UI ticks (~460 Hz), slow then fast —
@@ -33,8 +35,9 @@ render endpoint back into a DAW (channels 3/4 carry the haptics):
   shots each carry a ~200–300 ms right-lateralized (asym ≈ 0.3) sustained
   component, and the skill release is strongly right-lateralized
   (asym 0.46–0.95) low-frequency content
-- two UI sets (one per game): useful cross-game contrast — the open-world
-  game's UI feedback centers ~260–320 Hz, the ACT game's ~130 Hz
+
+The two UI sets offer a useful contrast: feedback centers around 260–320 Hz
+in *Genshin Impact* and 130 Hz in *Zenless Zone Zero*.
 
 Notable absences in both sets: almost no strongly **left**-lateralized
 content, and very few discrete lateralized impacts. Real games author
@@ -63,7 +66,7 @@ than unclamped). Modeled total output force actually *increases* slightly
 
 ### Attack-time stereo is necessary but structurally insufficient
 
-In the lateralized sweep section, 20 of 22 attack pulses fire during
+In the surrounding combat in *Zenless Zone Zero*, 20 of 22 attack pulses fire during
 *centered* input — the directional content evolves continuously without
 re-triggering onsets. Varying the attack spatial mixing strength 0.0 → 1.0
 changes direction agreement on real lateralized frames barely at all
@@ -86,14 +89,15 @@ buzz with no directional content.
 
 ![recorded sweep evidence](figures/evidence_sweep.png)
 
-A recorded stereo skill sweep: frequency-pure output (middle) renders the
+A stereo skill sweep in *Zenless Zone Zero*: frequency-pure output (middle) renders the
 entire lateralized section as flat light-motor buzz; reallocation (bottom)
 tracks the authored panning in antiphase.
 
 ![recorded archery evidence](figures/evidence_archery.png)
 
-The sharpest conflict case in the corpus: right-lateralized low-frequency
-content. Frequency-pure output puts all of it on the left-grip heavy motor;
+A bow release in *Genshin Impact* is the sharpest conflict in the corpus:
+the low-frequency effect is stronger on the right. Frequency routing favors
+the left-grip heavy motor;
 reallocation moves the energy to the correct side at the cost of frequency
 character.
 

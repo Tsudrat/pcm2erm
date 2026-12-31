@@ -28,13 +28,14 @@ vibration and where it starts.
 
 ![recorded stereo sweep: flat frequency-pure buzz vs directional reallocation](docs/figures/evidence_sweep.png)
 
-*A recorded stereo sweep (top). Frequency routing alone keeps the light
+*A recorded stereo sweep from Zenless Zone Zero (top). Frequency routing alone keeps the light
 motor nearly steady (middle). With directional transfer, the motor commands
 alternate with the input (bottom).*
 
-The project began as an experiment in a DS4Windows fork. See the
-[design notes](docs/design.md) for the algorithm and the
-[benchmarks](docs/benchmark.md) for offline comparisons on game recordings.
+The project began as an experiment in a DS4Windows fork. We tested the
+converter offline on haptic recordings from *Zenless Zone Zero* and
+*Genshin Impact*. See the [design notes](docs/design.md) and
+[benchmarks](docs/benchmark.md) for the trade-offs and results.
 
 ## Input format
 
@@ -108,3 +109,7 @@ silence tails. See the [test notes](tests/README.md).
 ## License
 
 [MIT](LICENSE) © 2026 Tsudrat
+
+*Zenless Zone Zero* and *Genshin Impact* are trademarks of their respective
+owners. This project is independent and is not affiliated with or endorsed
+by miHoYo or HoYoverse.
