@@ -76,6 +76,17 @@ default `legacy_box16_quantization=true` — it repairs an asymmetric -1 LSB
 residue that otherwise produces ghost tails after quiet effects. For
 symmetrically truncated inputs (sinc64), pass `false`.
 
+## C API
+
+`include/pcm2erm_c.h` exposes the default tuning through a C ABI. Create one
+handle per stream with `pcm2erm_create()` and check for `NULL`. Call
+`pcm2erm_process_frame(handle, frame, legacy_box16, &output)` for each
+64-byte frame (`1` for box16, `0` for sinc64). Use `pcm2erm_reset(handle)`
+to clear state and `pcm2erm_destroy(handle)` when done.
+
+The implementation still requires C++17. Link the static library with a
+C++ linker, or configure CMake with `-DBUILD_SHARED_LIBS=ON` for a shared library.
+
 ## CLI tool
 
 `tools/pcm2erm_cli` converts a raw interleaved s8 stereo file into motor

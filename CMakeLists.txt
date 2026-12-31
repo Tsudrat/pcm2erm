@@ -4,7 +4,8 @@ project(pcm2erm CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_library(pcm2erm STATIC src/pcm2erm.cpp)
+add_library(pcm2erm src/pcm2erm.cpp src/pcm2erm_c.cpp)
+set_target_properties(pcm2erm PROPERTIES WINDOWS_EXPORT_ALL_SYMBOLS ON)
 target_include_directories(pcm2erm PUBLIC include)
 
 if(MSVC)
