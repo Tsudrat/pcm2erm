@@ -439,10 +439,28 @@ MotorOutput Converter::FinishFrame() {
     }
 
     if (direction_side_ != 0 && p_.directional_strength > 0.0) {
-        double weight = Clamp01(p_.directional_strength);
+        // Scale by live lateralization evidence: centered input carries no
+        // direction to express, even while the neutral lease keeps the
+        // confirmed side alive for brief dips in ongoing lateralized content.
+        double evidence = std::min(1.0, std::abs(signed_asymmetry) / p_.directional_threshold);
+        double weight = Clamp01(p_.directional_strength) * evidence;
         double energy = heavy + light;
         double target_heavy = energy * directional_left / directional_total;
         double target_light = energy * directional_right / directional_total;
+        if (energy > 1e-12) {
+            // Directional transfer, never replacement: reallocation only moves
+            // energy toward the confirmed grip. When frequency routing already
+            // favors that grip at least as much as the stereo balance does, the
+            // frequency split stands — otherwise panning toward a grip would
+            // paradoxically weaken it.
+            if (direction_side_ > 0) {
+                target_heavy = std::max(target_heavy, heavy);
+                target_light = energy - target_heavy;
+            } else {
+                target_light = std::max(target_light, light);
+                target_heavy = energy - target_light;
+            }
+        }
         heavy += (target_heavy - heavy) * weight;
         light += (target_light - light) * weight;
     }
