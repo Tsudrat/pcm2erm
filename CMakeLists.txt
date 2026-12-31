@@ -7,6 +7,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_library(pcm2erm STATIC src/pcm2erm.cpp)
 target_include_directories(pcm2erm PUBLIC include)
 
+if(MSVC)
+    target_compile_options(pcm2erm PRIVATE /W4)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(pcm2erm PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
 add_executable(pcm2erm_cli tools/pcm2erm_cli.cpp)
 target_link_libraries(pcm2erm_cli PRIVATE pcm2erm)
 

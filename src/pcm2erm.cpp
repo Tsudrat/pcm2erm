@@ -6,10 +6,11 @@
 namespace pcm2erm {
 
 namespace {
-constexpr double kFrameMs =
-    Converter::kSamplesPerChannelPerFrame * 1000.0 / Converter::kSampleRate;
+constexpr double kFrameMs = Converter::kSamplesPerChannelPerFrame * 1000.0 / Converter::kSampleRate;
 
-inline double Clamp01(double v) { return std::min(1.0, std::max(0.0, v)); }
+inline double Clamp01(double v) {
+    return std::min(1.0, std::max(0.0, v));
+}
 constexpr double kPi = 3.14159265358979323846;
 }  // namespace
 
@@ -20,10 +21,11 @@ double Converter::Biquad::Process(double input) {
     return output;
 }
 
-void Converter::Biquad::Reset() { z1 = z2 = 0.0; }
+void Converter::Biquad::Reset() {
+    z1 = z2 = 0.0;
+}
 
-Converter::Biquad Converter::MakeBiquad(double cutoff_hz, bool high_pass,
-                                        double sample_rate) {
+Converter::Biquad Converter::MakeBiquad(double cutoff_hz, bool high_pass, double sample_rate) {
     double omega = 2.0 * kPi * cutoff_hz / sample_rate;
     double sine = std::sin(omega);
     double cosine = std::cos(omega);
@@ -127,8 +129,7 @@ void Converter::ProcessSample(double left, double right) {
     block_samples_++;
 }
 
-MotorOutput Converter::ProcessFrame(const int8_t* frame,
-                                    bool legacy_box16_quantization) {
+MotorOutput Converter::ProcessFrame(const int8_t* frame, bool legacy_box16_quantization) {
     bool preserve_weak_bipolar_left = false;
     bool preserve_weak_bipolar_right = false;
     bool zero_weak_negative_residue_left = false;
@@ -166,9 +167,10 @@ MotorOutput Converter::ProcessFrame(const int8_t* frame,
         double left = legacy_box16_quantization && left_raw == -1 && zero_weak_negative_residue_left
                           ? 0.0
                           : left_raw / 128.0;
-        double right = legacy_box16_quantization && right_raw == -1 && zero_weak_negative_residue_right
-                           ? 0.0
-                           : right_raw / 128.0;
+        double right =
+            legacy_box16_quantization && right_raw == -1 && zero_weak_negative_residue_right
+                ? 0.0
+                : right_raw / 128.0;
         ProcessSample(left, right);
     }
 
@@ -276,10 +278,10 @@ MotorOutput Converter::FinishFrame() {
     frame_power_ = 0.0;
     frame_samples_ = 0;
 
-    double low_now_power = std::max(0.0,
-        (accumulated_low_left_ + accumulated_low_right_) / sample_count * 0.5);
-    double high_now_power = std::max(0.0,
-        (accumulated_high_left_ + accumulated_high_right_) / sample_count * 0.5);
+    double low_now_power =
+        std::max(0.0, (accumulated_low_left_ + accumulated_low_right_) / sample_count * 0.5);
+    double high_now_power =
+        std::max(0.0, (accumulated_high_left_ + accumulated_high_right_) / sample_count * 0.5);
     double total_now_left = std::max(0.0, accumulated_total_left_ / sample_count);
     double total_now_right = std::max(0.0, accumulated_total_right_ / sample_count);
     double total_now_power = std::max(0.0, (total_now_left + total_now_right) * 0.5);

@@ -95,8 +95,7 @@ public:
     // zeroed unless positive evidence in the same frame shows a genuine
     // bipolar sub-LSB oscillation. Pass false for symmetrically truncated
     // inputs (e.g. sinc64) where -1 is a real weak signal.
-    MotorOutput ProcessFrame(const int8_t* frame,
-                             bool legacy_box16_quantization = true);
+    MotorOutput ProcessFrame(const int8_t* frame, bool legacy_box16_quantization = true);
 
     void Reset();
 
