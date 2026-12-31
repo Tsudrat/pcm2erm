@@ -496,7 +496,7 @@ uint8_t Converter::MapMotor(double value, int motor) {
     }
 
     double normalized = Clamp01(value * p_.gain);
-    normalized = std::pow(normalized, p_.gamma);
+    normalized = std::pow(normalized, motor == 1 ? p_.light_output_gamma : p_.gamma);
     double floor = motor == 0 ? 0.105 : 0.085;
     double startup = motor == 0 ? 0.28 : 0.20;
     if (normalized > 0.0 && normalized < floor) {

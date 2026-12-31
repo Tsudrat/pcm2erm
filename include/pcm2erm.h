@@ -56,6 +56,9 @@ struct Params {
     // proportion to the live channel balance. Energy-conserving; centered
     // content is never touched. 0.0 disables the mechanism.
     double directional_strength = 1.0;
+    // Perceptual equalization for the weaker light rotor: a lower gamma lifts
+    // weak/mid output more than strong output. Same as gamma = original behavior.
+    double light_output_gamma = 0.75;
     double directional_threshold = 0.25;
     double directional_minimum_amplitude = 0.02;
     double directional_smoothing_ms = 15.0;

@@ -35,6 +35,7 @@ DEFAULTS = dict(
     owner_switch_confirm_frames=4,
     owner_silence_reset_frames=12,
     directional_strength=1.0,
+    light_output_gamma=0.75,
     directional_threshold=0.25,
     directional_minimum_amplitude=0.02,
     directional_smoothing_ms=15.0,
@@ -468,7 +469,7 @@ class Converter:
             return 0
 
         normalized = clamp01(value * p['gain'])
-        normalized = normalized ** p['gamma']
+        normalized = normalized ** (p['light_output_gamma'] if motor == 1 else p['gamma'])
         floor = 0.105 if motor == 0 else 0.085
         startup = 0.28 if motor == 0 else 0.20
         if 0.0 < normalized < floor:
