@@ -2,6 +2,9 @@
 
 *Retargeting Stereo Haptics to Asymmetric Rumble Motors*
 
+**Tsudrat**\
+[github.com/Tsudrat/pcm2erm](https://github.com/Tsudrat/pcm2erm)
+
 ## Abstract
 
 A game asks for a heavy impact in the right hand. The controller has a
@@ -279,10 +282,9 @@ The climbing control saturates because its short unilateral pulses are
 already steered at the onset; sustained textures are where the transfer
 mechanism earns its cost.*
 
-Two cautions apply. The comparison is contemporaneous — it does not
-credit the rotor or the smoothing for the pan's own time course — so the
-shares understate what a slow ideal tracker would score, but they compare
-the strengths consistently. And a higher share is not automatically a
+Two cautions apply. The metric compares input and output within the same
+frame, without compensating for tracking delay. It may therefore penalize
+rapidly changing directional content. And a higher share is not automatically a
 better result: every point of side-matching is paid for in frequency
 character on the conflicting clips, which is why the strength remains a
 user-facing trade-off rather than a value we fix here.
@@ -346,13 +348,17 @@ are available with this note. The game recordings are not distributed.
 The synthetic tests check converter behavior; they do not reproduce the
 recorded-game measurements in Section 4.
 
-The three implementations in this repository — the C++ reference, the
-Python mirror, and the production C# converter in the input-mapping
-application — agree byte-exactly on all 11 committed synthetic vectors
-and on six recorded corpus sections (about 1800 frames) in the legacy
-box16 input mode with default settings. Parameter experiments run in the
-Python mirror therefore transfer to the shipped implementations without
-re-measurement. Readers with their own recordings can repeat the analysis
+The converter has three implementations: the C++ reference, the Python
+mirror, and the production C# converter in the input-mapping application.
+They agree byte-exactly on all 11 committed synthetic vectors and on six
+recorded corpus sections (about 1800 frames) in the legacy box16 input
+mode with default settings. This agreement supports the use of the Python
+mirror for exploratory parameter studies.
+
+Readers with their own recordings can repeat the analysis
 offline: the converter consumes any stereo PCM stream resampled to the
 3 kHz interleaved signed-8-bit format described in Section 3, one frame
 of 32 sample pairs at a time.
+
+**Acknowledgments.** AI agents contributed extensively to the implementation,
+experiments, and writing of this report.

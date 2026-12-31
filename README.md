@@ -1,58 +1,46 @@
 # pcm2erm
 
-Perceptual re-authoring of stereo haptic PCM for two ERM rumble motors.
+[![Paper: PDF](https://img.shields.io/badge/Paper-PDF-D65025)](paper/pcm2erm-tech-report.pdf)
+[![License: MIT](https://img.shields.io/badge/License-MIT-125F82)](LICENSE)
 
-Modern game haptics (DualSense HD haptics, and any stereo PCM haptic
-stream) are authored for two matched wideband voice-coil actuators. Classic
-gamepads — DualShock 4, most Xbox-style controllers — have instead two
-mismatched **eccentric rotating mass (ERM)** motors: a large slow one in
-the left grip, a small fast one in the right grip. Feeding them the PCM
-directly or naively mixing it down sounds and feels wrong: everything
-becomes either mush or monotone buzzing.
+**Convert DualSense-style stereo haptics into rumble commands for controllers
+like the DualShock 4.** `pcm2erm` is a small, dependency-free C++17 library
+with a [C API](#c-api). Your application supplies the PCM stream and sends
+the resulting commands to the controller.
 
-`pcm2erm` is a small realtime library that converts a stereo haptic PCM
-stream into per-frame intensity commands for those two motors. It does not
-try to reproduce the waveform — ERM motors physically cannot — it
-**re-authors** the signal so that the perceptually important structure
-survives:
+What happens when a game calls for a heavy impact in the right hand, but
+the heavy motor is on the left? On a DualShock 4, choosing between the two
+eccentric rotating mass (ERM) motors changes both the texture of the
+vibration and where it starts.
 
-- **Frequency content is routed by response character.** Low-frequency
-  energy goes to the heavy motor, high-frequency energy to the light one.
-- **Frequency ownership is sticky.** Events are assigned to a band with
-  hysteresis, so ambiguous spectra do not flutter the allocation frame to
-  frame, while decisive spectral migrations still pass through quickly.
-- **Attack transients are re-articulated** as short shaped pulses that cut
-  through motor inertia, carrying onset strength and coarse stereo
-  position.
-- **Stereo position in sustained content is preserved by directional
-  reallocation**: while a lateralized side is confirmed, the output energy
-  is redistributed toward the side-matched motor in proportion to the live
-  channel balance — energy-conserving, and inert on centered content.
-- **Motor physics are compensated** with a first-order rotor model:
-  feedforward boost while spinning up, brake reduction while coasting
-  down, startup kicks from rest.
+**[Two Motors, Too Many Dimensions](paper/pcm2erm-tech-report.pdf)**\
+*Retargeting Stereo Haptics to Asymmetric Rumble Motors* · Tsudrat · 6 pages
+
+## How it works
+
+- **Texture.** Low frequencies favor the heavy motor, high frequencies the
+  light one. Hysteresis keeps the lead from flickering between motors.
+- **Timing.** Short pulses emphasize attacks that motor inertia can blur.
+  A first-order rotor model helps compensate for spin-up and coast-down.
+- **Direction.** Sustained stereo imbalance can shift drive toward the
+  corresponding grip. The transfer preserves the sum of the two amplitudes
+  before motor mapping and never takes drive away from the confirmed side.
 
 ![recorded stereo sweep: flat frequency-pure buzz vs directional reallocation](docs/figures/evidence_sweep.png)
 
-*A recorded stereo skill sweep (top). Frequency-pure conversion renders it
-as flat one-motor buzz (middle); directional reallocation tracks the
-authored panning across the grips (bottom).*
+*A recorded stereo sweep (top). Frequency routing alone keeps the light
+motor nearly steady (middle). With directional transfer, the motor commands
+alternate with the input (bottom).*
 
-The algorithm was developed and validated against recorded in-game
-DualSense haptic streams (combat impacts, sustained textures, UI pulses,
-stereo skill sweeps) as part of the DS4Windows DualSense haptics pipeline;
-see `docs/design.md` for the design rationale and `docs/benchmark.md` for
-the evidence.
+The project began as an experiment in a DS4Windows fork. See the
+[design notes](docs/design.md) for the algorithm and the
+[benchmarks](docs/benchmark.md) for offline comparisons on game recordings.
 
 ## Input format
 
-The converter expects the **3 kHz / 8-bit interleaved stereo** stream used
-by the DualSense Bluetooth transport: frames of 32 interleaved sample
-pairs (64 bytes) at 3 kHz, signed 8-bit, full scale ±128. Streams at other
-rates must be resampled first — the transport conversion is out of scope
-for this library, but `docs/design.md` discusses what we know about the
-two real-world converters (legacy `box16` averaging and `sinc64`) because
-their quantization behavior is an input contract the library understands.
+Each frame contains **32 stereo sample pairs** at 3 kHz (64 bytes of
+interleaved signed 8-bit PCM, left first). Resample other rates before
+calling the converter. Each frame produces two motor intensities, 0–255.
 
 ## Usage
 
@@ -78,7 +66,7 @@ symmetrically truncated inputs (sinc64), pass `false`.
 
 ## C API
 
-`include/pcm2erm_c.h` exposes the default tuning through a C ABI. Create one
+[`pcm2erm_c.h`](include/pcm2erm_c.h) exposes the default tuning through a C ABI. Create one
 handle per stream with `pcm2erm_create()` and check for `NULL`. Call
 `pcm2erm_process_frame(handle, frame, legacy_box16, &output)` for each
 64-byte frame (`1` for box16, `0` for sinc64). Use `pcm2erm_reset(handle)`
@@ -89,16 +77,16 @@ C++ linker, or configure CMake with `-DBUILD_SHARED_LIBS=ON` for a shared librar
 
 ## CLI tool
 
-`tools/pcm2erm_cli` converts a raw interleaved s8 stereo file into motor
+`pcm2erm_cli` converts a raw interleaved s8 stereo file into motor
 bytes, mostly for testing and offline analysis:
 
-```
+```sh
 pcm2erm_cli input.bin output.bin [--sinc64] [--directional-strength=X]
 ```
 
 ## Building and testing
 
-```
+```sh
 cmake -B build
 cmake --build build
 ctest --test-dir build --output-on-failure
@@ -108,21 +96,15 @@ The test suite (`tests/validate.py`, requires Python + numpy) checks the
 committed synthetic vectors both for byte-exact regression and for the
 behavioral invariants each vector documents — frequency routing direction,
 band migration, directional reallocation, centered-content invariance,
-silence tails. See `tests/README.md`.
+silence tails. See the [test notes](tests/README.md).
 
 ## Repository layout
 
-- `include/pcm2erm.h` — public API and tunable parameters
-- `src/pcm2erm.cpp` — the whole algorithm
-- `tools/` — CLI converter for tests and experiments
-- `tests/` — test-vector validation
-- `research/` — Python mirror (byte-exact) and the experiment methodology
-- `docs/design.md` — why the algorithm is shaped this way, with figures
-- `docs/benchmark.md` — the recorded-corpus evidence behind the design
+- [C++ API](include/pcm2erm.h) and [implementation](src/pcm2erm.cpp)
+- [CLI](tools/) and [synthetic regression vectors](tests/vectors/)
+- [Python mirror and experiment methodology](research/)
+- [Technical report](paper/pcm2erm-tech-report.pdf) and [LaTeX source](paper/latex/)
 
-## Status
+## License
 
-Reference implementation extracted from the DS4Windows experimental
-DualSense haptics pipeline (C#), where it is byte-identical in behavior.
-The parameter defaults are validated offline against recorded game
-corpora; final perceptual tuning happens on real hardware.
+[MIT](LICENSE) © 2026 Tsudrat

@@ -1,13 +1,12 @@
-% pcm2erm tech report — arXiv/lab-report style layout
-% Build: tectonic pcm2erm.tex
+% Build here: run pdflatex pcm2erm.tex twice.
 \documentclass[11pt,a4paper]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{newpxtext}
-\usepackage{newpxmath}
-\usepackage[scaled=0.92]{helvet}
-\usepackage[margin=2.6cm,top=2.8cm,bottom=3.0cm]{geometry}
+\usepackage{mathpazo}
+\usepackage[scale=0.92]{tgheros}
+\usepackage{microtype}
+\usepackage[textwidth=456bp,top=24mm,bottom=23mm,headheight=15pt,headsep=17pt,footskip=29pt]{geometry}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{amsmath}
@@ -15,52 +14,63 @@
 \usepackage{caption}
 \usepackage{fancyhdr}
 \usepackage{xcolor}
-\usepackage[hidelinks=false,colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\definecolor{ink}{HTML}{152C38}
+\definecolor{accent}{HTML}{125F82}
+\definecolor{lightmotor}{HTML}{D65025}
+\definecolor{muted}{HTML}{546974}
+\definecolor{rulegray}{HTML}{CAD8DB}
+\usepackage[colorlinks,urlcolor=accent,linkcolor=accent,
+  pdftitle={Two Motors, Too Many Dimensions},
+  pdfauthor={Tsudrat}]{hyperref}
+\newcommand{\repo}[2]{\href{https://github.com/Tsudrat/pcm2erm#1}{#2}}
+\titleformat{\section}{\sffamily\bfseries\LARGE}{\color{accent}0\thesection}{0.65em}{}
+\titleformat{\subsection}{\sffamily\bfseries\large}{\color{accent}\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\captionsetup{font={sf,small,color=muted},labelfont={bf,color=accent},
+  labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\newenvironment{exhibit}[1]{\par\smallskip\noindent\begin{minipage}{\linewidth}
+  \captionsetup{type=#1}\sffamily\small\renewcommand{\arraystretch}{1.22}}
+  {\end{minipage}\par\smallskip}
+\newcommand{\share}[1]{\makebox[55pt][l]{%
+  \rlap{\color{rulegray!45}\rule{55pt}{5pt}}%
+  \color{muted}\rule{#1\dimexpr55pt\relax}{5pt}}\hspace{6pt}#1}
 
-\definecolor{accent}{RGB}{26,62,128}
-\definecolor{lightgray}{RGB}{110,110,110}
-
-% Section headings: bold sans, dark accent
-\titleformat{\section}{\Large\bfseries\sffamily\color{accent}}{\thesection}{0.8em}{}
-\titleformat{\subsection}{\large\bfseries\sffamily\color{accent}}{\thesubsection}{0.8em}{}
-\titlespacing*{\section}{0pt}{18pt plus 4pt}{8pt}
-\titlespacing*{\subsection}{0pt}{12pt plus 3pt}{5pt}
-
-\captionsetup{font=small,labelfont={bf,color=accent},margin=12pt}
-
-% Header / footer
+% The two colors always refer to the left/heavy and right/light channels.
+\newcommand{\markpair}{\textcolor{accent}{\rule{14pt}{5pt}}%
+  \hspace{1.5pt}\textcolor{lightmotor}{\rule{6pt}{5pt}}}
+\newcommand{\folio}{\sffamily\fontsize{8.5}{10}\selectfont\color{muted}}
 \pagestyle{fancy}
 \fancyhf{}
-\renewcommand{\headrulewidth}{0pt}
-\fancyfoot[C]{\small\color{lightgray}\thepage}
-
-% Title block helpers
-\newcommand{\papertitle}[4]{%
-  \begin{center}
-    {\huge\bfseries\sffamily #1\par}\vspace{6pt}
-    {\large\itshape #2\par}\vspace{14pt}
-    {\small #3\par}\vspace{2pt}
-    {\small\color{lightgray} #4\par}\vspace{4pt}
-    {\color{accent}\rule{\textwidth}{1.2pt}}
-  \end{center}\vspace{4pt}
-}
-
-\newenvironment{paperabstract}
-  {\begin{center}\begin{minipage}{0.92\textwidth}\small
-   \textbf{\sffamily\color{accent}Abstract.}\hspace{0.6em}\ignorespaces}
-  {\end{minipage}\end{center}\vspace{6pt}}
-
-\setlength{\parskip}{2pt plus 1pt}
-\linespread{1.04}
+\fancyhead[L]{\folio\markpair\quad\textbf{pcm2erm}\quad / \quad Technical report}
+\fancyhead[R]{\folio Two Motors, Too Many Dimensions}
+\fancyfoot[L]{\folio\repo{}{github.com/Tsudrat/pcm2erm}}
+\fancyfoot[R]{\folio\textbf{0\thepage}}
+\renewcommand{\headrule}{\color{rulegray}\hrule height 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
 
 \begin{document}
 
-\papertitle{Two Motors, Too Many Dimensions}
-  {Retargeting Stereo Haptics to Asymmetric Rumble Motors}
-  {pcm2erm project}
-  {Technical report draft --- December 2026}
+\color{ink}
+\fancyhead[R]{\folio December 2026}
+\fancyfoot[L]{}
+\vspace*{5pt}
+{\sffamily\bfseries\fontsize{29}{33}\selectfont Two Motors, Too Many Dimensions\par}
+{\fontsize{16}{20}\selectfont\itshape\color{accent}Retargeting Stereo Haptics to Asymmetric Rumble Motors\par}
+\smallskip
+{\sffamily\textbf{Tsudrat}\\[-1pt]
+ \small\repo{}{github.com/Tsudrat/pcm2erm}\par}
+\medskip
+\includegraphics[width=\linewidth]{figures/duet.pdf}
 
-\begin{paperabstract}
+\medskip
+\begin{minipage}[t]{0.145\linewidth}%
+\sffamily\bfseries\color{accent}Abstract
+\end{minipage}%
+\begin{minipage}[t]{0.855\linewidth}\fontsize{10.2}{13.5}\selectfont
 A game asks for a heavy impact in the right hand. The controller has a
 heavy motor, but it is in the left hand. This conflict arises when
 translating stereo haptic waveforms to a pair of unequal eccentric
@@ -76,11 +86,13 @@ alternated roughly every 80~ms, while in the surrounding combat 20 of 22
 detected attacks occurred during centered input. Steering only the
 attacks therefore missed most of the motion. We examine what survives in
 the motor commands and where the hardware forces a choice.
-\end{paperabstract}
+\end{minipage}
 
+\fontsize{10.5}{13.1}\selectfont
+\medskip
 \section{Introduction}
 
-\emph{Which hand should feel the release of a bowstring?}
+{\large\itshape\color{accent}Which hand should feel the release of a bowstring?\par}
 
 In one of our recordings, the game answers twice. The low frequencies
 suggest a heavy thump. The larger waveform in the right channel puts it
@@ -110,6 +122,9 @@ insisting on that distinction can erase the movement entirely. We use
 the frequency split as a starting point and make the conditions for
 departing from it explicit.
 
+\clearpage
+\fancyhead[R]{\folio Two Motors, Too Many Dimensions}
+\fancyfoot[L]{\folio\repo{}{github.com/Tsudrat/pcm2erm}}
 \section{The Mapping Problem}
 
 An ERM motor spins an off-center mass. Changing its speed changes both
@@ -124,20 +139,18 @@ faster right motor for high-frequency content. This is a choice of
 \emph{texture}, not a request for either rotor to spin at the input
 frequency.
 
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}lll@{}}
+\begin{exhibit}{table}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
 \toprule
-Dominant input & Stronger on the left & Stronger on the right \\
+\textbf{Dominant input} & \textbf{Stronger on the left} & \textbf{Stronger on the right} \\
 \midrule
-Low frequencies & Both cues favor heavy & Texture: heavy; position: light \\
-High frequencies & Texture: light; position: heavy & Both cues favor light \\
+Low frequencies & \textcolor{accent}{\textbf{Both cues favor heavy}} & Texture: heavy; position: light \\
+High frequencies & Texture: light; position: heavy & \textcolor{lightmotor}{\textbf{Both cues favor light}} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{A routing decision for a DualShock 4. In two of the four cases,
 the same motor serves both purposes.}
-\end{table}
+\end{exhibit}
 
 There is a third case outside the table. A centered signal gives no
 preferred side. Sending equal drive to both grips might seem neutral,
@@ -187,6 +200,7 @@ at that instant.
 This works only when there is an onset to steer. A texture can travel
 from one hand to the other without getting any louder.
 
+\clearpage
 \subsection{Moving drive in one direction}
 
 For sustained effects, we track the two channel amplitudes separately.
@@ -256,10 +270,11 @@ a character-action game and 13 labeled clips from an open-world action
 RPG. We replayed the same inputs with individual mechanisms changed or
 disabled.
 
-The comparisons below come from development experiments. Each addresses
+The comparisons below come from \repo{/blob/main/docs/benchmark.md}{development experiments}. Each addresses
 a particular design decision. They are not a single benchmark of the
 final configuration against one common baseline.
 
+\clearpage
 Unless noted otherwise, the comparisons use the final converter revision
 in this repository, the legacy box16 input mode, and default settings;
 the reallocation comparisons in Sections~4.2 and~4.3 differ only in the
@@ -275,21 +290,19 @@ We want to suppress rapid changes of the leading band in a noisy combat
 texture without holding a deliberately rising effect on the heavy motor.
 The two measurements pull in opposite directions.
 
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}lcc@{}}
+\begin{exhibit}{table}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
 \toprule
-Routing during development & Spurious changes/s & Low-to-high transition \\
+\textbf{Routing during development} & \textbf{Spurious changes/s} & \textbf{Low-to-high transition} \\
 \midrule
 Recompute each frame & 0.86 & ${\sim}$38 ms \\
-Ownership with reversal bypass & 0.04 & ${\sim}$42 ms \\
+Ownership with reversal bypass & \textcolor{accent}{\textbf{0.04}} & ${\sim}$42 ms \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Band stability on combat material and response to a deliberate
 frequency change. The transition time describes routing, not rotor
 speed.}
-\end{table}
+\end{exhibit}
 
 The stability column counts short ownership epochs --- intervals for
 which the trailing band briefly takes the lead before the leading band
@@ -305,13 +318,12 @@ imposing it on every transition.
 
 \subsection{A moving texture with few attacks}
 
-\begin{figure}[h]
-\centering
+\begin{exhibit}{figure}
 \includegraphics[width=\textwidth]{figures/evidence_sweep.pdf}
 \caption{A skill effect in the action game. Top: recorded channel
 envelopes. Middle and bottom: normalized motor commands with sustained
 redistribution disabled and enabled, respectively.}
-\end{figure}
+\end{exhibit}
 
 Between about 90.4 and 91.2 seconds, the stronger input channel changes
 roughly every 80~ms. The spectrum remains high throughout most of the
@@ -320,15 +332,15 @@ the heavy motor falls silent. The bottom trace recovers a sequence of
 opposing rises and falls. Whether the rotors can follow those commands
 quickly enough for a player to feel motion is a separate question.
 
+\clearpage
 \subsection{A bow release on the wrong side}
 
-\begin{figure}[h]
-\centering
+\begin{exhibit}{figure}
 \includegraphics[width=\textwidth]{figures/evidence_archery.pdf}
 \caption{A bow skill in the RPG, with the same panel order as Figure~1.
 The two bursts differ in channel balance. The second, near 15.2 seconds,
 is the clearest test of the trade-off.}
-\end{figure}
+\end{exhibit}
 
 The first burst gives the two input channels similar amplitudes. In the
 second, the right channel rises well above the left. Without sustained
@@ -346,34 +358,32 @@ with the reallocation strength; the impulsive climbing pulses serve as a
 control, since their onset mixing already places most of the drive
 without any sustained transfer.
 
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}cccc@{}}
+\begin{exhibit}{table}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
 \toprule
-Strength & Sweep (95 frames) & Bow release (20 frames) & Climbing (control) \\
+\textbf{Strength} & \textbf{Sweep} (95 frames) & \textbf{Bow release} (20 frames) & \textbf{Climbing} (control) \\
 \midrule
-0.0 & 0.514 & 0.340 & 0.894 \\
-0.5 & 0.599 & 0.544 & 1.000 \\
-0.7 & 0.626 & 0.625 & 1.000 \\
-1.0 & 0.672 & 0.749 & 1.000 \\
+0.0 & \share{0.514} & \share{0.340} & \share{0.894} \\
+0.5 & \share{0.599} & \share{0.544} & \share{1.000} \\
+0.7 & \share{0.626} & \share{0.625} & \share{1.000} \\
+1.0 & \share{0.672} & \share{0.749} & \share{1.000} \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \caption{Mean side-matched output share at four reallocation strengths.
 The climbing control saturates because its short unilateral pulses are
 already steered at the onset; sustained textures are where the transfer
 mechanism earns its cost.}
-\end{table}
+\end{exhibit}
 
-Two cautions apply. The comparison is contemporaneous --- it does not
-credit the rotor or the smoothing for the pan's own time course --- so
-the shares understate what a slow ideal tracker would score, but they
-compare the strengths consistently. And a higher share is not
+Two cautions apply. The metric compares input and output within the same
+frame, without compensating for tracking delay. It may therefore penalize
+rapidly changing directional content. And a higher share is not
 automatically a better result: every point of side-matching is paid for
 in frequency character on the conflicting clips, which is why the
 strength remains a user-facing trade-off rather than a value we fix
 here.
 
+\clearpage
 \section{What Didn't Work}
 
 \textbf{Steering only the attacks.} An onset seemed like a convenient
@@ -427,21 +437,29 @@ unequal motors cannot reproduce the original waveform, but the choice
 between them can still depend on what happens in the game.
 
 \subsection*{Reproduction notes}
+\small
 
-The reference implementation, synthetic regression vectors, and Python
-mirror are available with this report. The game recordings are not
+The \repo{/blob/main/src/pcm2erm.cpp}{reference implementation},
+\repo{/blob/main/tests/README.md}{synthetic regression vectors}, and
+\repo{/blob/main/research/mirror.py}{Python mirror}
+are available with this note. The game recordings are not
 distributed. The synthetic tests check converter behavior; they do not
 reproduce the recorded-game measurements in Section~4.
 
-The three implementations --- the C++ reference, the Python mirror, and
-the production C\# converter in the input-mapping application --- agree
-byte-exactly on all 11 committed synthetic vectors and on six recorded
-corpus sections (about 1800 frames) in the legacy box16 input mode with
-default settings. Parameter experiments run in the Python mirror
-therefore transfer to the shipped implementations without
-re-measurement. Readers with their own recordings can repeat the
+The converter has three implementations: the C++ reference, the Python
+mirror, and the production C\# converter in the input-mapping application.
+They agree byte-exactly on all 11 committed synthetic vectors and on six
+recorded corpus sections (about 1800 frames) in the legacy box16 input
+mode with default settings. This agreement supports the use of the Python
+mirror for exploratory parameter studies.
+
+Readers with their own recordings can repeat the
 analysis offline: the converter consumes any stereo PCM stream resampled
 to the 3~kHz interleaved signed-8-bit format described in Section~3, one
 frame of 32 sample pairs at a time.
+
+\medskip
+{\footnotesize\sffamily\color{muted}\textbf{Acknowledgments.}
+AI agents contributed extensively to the implementation, experiments, and writing of this report.\par}
 
 \end{document}
